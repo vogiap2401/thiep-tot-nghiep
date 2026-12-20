@@ -3,904 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thiệp & Thư Lễ Tốt Nghiệp</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700;800&family=Nunito:wght@500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <title>Thiệp Mời Tốt Nghiệp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Montserrat:wght@500;600;700;800&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-active-page="envelope">
+  <!-- Lớp mờ ảo bay lên dùng chung cho cả 3 trang -->
+  <div class="wavy-mist-layer" aria-hidden="true"></div>
 
-  <!-- TRÌNH PHÁT NHẠC NỀN KHI MỞ THIỆP -->
-  <audio id="bg-music-audio" loop preload="auto" playsinline>
-    <source src="nhac-tot-nghiep.mp4" type="audio/mp4">
-    <source src="nhac-tot-nghiep.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- LỚP MỜ ẢO UỐN LƯỢN BAY LÊN DÙNG CHUNG CHO CẢ 3 TRANG -->
-  <div id="wavy-mist-layer" class="wavy-mist-layer" aria-hidden="true"></div>
-
-  <!-- LỜI CHÚC CHẠY 1 CHIỀU XEN KẼ FULL MÀN HÌNH (CHỈ HIỆN Ở TRANG 3) -->
-  <div id="wish-ambient-stage" class="wish-ambient-stage hidden" aria-hidden="true"></div>
-
-  <!-- HOẠT ẢNH NHÂN VẬT BỰ & BỰA + BÓNG THOẠI TRUYỆN TRANH KHI BẤM CHUYỂN TRANG -->
-  <div id="comic-transition-overlay" class="comic-transition-overlay hidden" aria-live="polite">
-    <div class="comic-scene-box">
-      <div class="comic-speech-bubble">
-        <p class="comic-speech-text">
-          Mặc dù không mời được vào ngày lễ tốt nghiệp của mình nhưng vẫn gửi lời chúc nhé
-        </p>
-        <span class="comic-bubble-tail"></span>
-      </div>
-
-      <div class="comic-hero-character">
-        <svg viewBox="0 0 220 220" width="210" height="210" aria-hidden="true">
-          <circle cx="110" cy="118" r="78" fill="#fef08a" opacity="0.55"/>
-          <circle cx="110" cy="118" r="64" fill="none" stroke="#2b1838" stroke-width="3" stroke-dasharray="8 6"/>
-
-          <path d="M36 142 L24 92 Q22 83 31 82 Q39 81 41 90 L48 118 L54 88 Q56 80 64 82 Q71 84 69 93 L59 148 Z" fill="#fde68a" stroke="#2b1838" stroke-width="4" stroke-linejoin="round"/>
-
-          <path d="M164 148 L168 106 L184 94 Q192 88 197 96 Q201 103 192 110 L182 120 L186 150 Z" fill="#fde68a" stroke="#2b1838" stroke-width="4" stroke-linejoin="round"/>
-
-          <ellipse cx="110" cy="120" rx="62" ry="54" fill="#fffbeb" stroke="#2b1838" stroke-width="4.5"/>
-
-          <polygon points="110,36 168,58 110,80 52,58" fill="#1e293b" stroke="#2b1838" stroke-width="3.8" stroke-linejoin="round"/>
-          <path d="M74 67 L74 86 Q110 98 146 86 L146 67" fill="#334155" stroke="#2b1838" stroke-width="3.5"/>
-          <line x1="162" y1="60" x2="176" y2="96" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="176" cy="100" r="6" fill="#fbbf24" stroke="#2b1838" stroke-width="2.5"/>
-
-          <ellipse cx="86" cy="114" rx="14" ry="16" fill="#ffffff" stroke="#2b1838" stroke-width="3.8"/>
-          <circle cx="90" cy="115" r="5.5" fill="#2b1838"/>
-          <circle cx="92" cy="112" r="2.2" fill="#ffffff"/>
-
-          <path d="M120 112 Q134 102 146 114" fill="none" stroke="#2b1838" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M122 118 Q134 111 144 119" fill="none" stroke="#2b1838" stroke-width="2.8" stroke-linecap="round"/>
-
-          <path d="M70 94 L101 99" fill="none" stroke="#2b1838" stroke-width="4.2" stroke-linecap="round"/>
-          <path d="M119 98 L150 90" fill="none" stroke="#2b1838" stroke-width="4.2" stroke-linecap="round"/>
-
-          <ellipse cx="68" cy="130" rx="10" ry="6" fill="#fda4af" opacity="0.85"/>
-          <ellipse cx="152" cy="130" rx="10" ry="6" fill="#fda4af" opacity="0.85"/>
-          <path d="M84 138 Q110 158 138 134" fill="#fb7185" stroke="#2b1838" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M90 139 L132 136" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
-  </div>
-
-  <!-- POPUP MEME CUTE CHÍNH GIỮA MÀN HÌNH -->
-  <div id="cute-center-modal" class="cute-center-modal hidden" role="dialog" aria-modal="true" aria-label="Thông báo gửi thành công">
-    <div class="cute-center-card">
-      <div class="cute-center-badge">
-        <svg viewBox="0 0 180 150" width="144" height="120" aria-hidden="true">
-          <path d="M30 42 C24 34 14 38 16 48 C18 56 30 62 30 62 C30 62 42 56 44 48 C46 38 36 34 30 42 Z" fill="#fb7185" stroke="#2b1838" stroke-width="2.5"/>
-          <path d="M150 34 C146 28 138 31 140 39 C142 45 150 50 150 50 C150 50 158 45 160 39 C162 31 154 28 150 34 Z" fill="#f472b6" stroke="#2b1838" stroke-width="2.2"/>
-          <circle cx="158" cy="66" r="4" fill="#fde047"/>
-          <circle cx="22" cy="76" r="3.5" fill="#5eead4"/>
-
-          <path d="M126 106 Q146 88 154 78 Q161 72 165 80 Q168 87 158 98 L142 118 Z" fill="#ffffff" stroke="#2b1838" stroke-width="3.6" stroke-linejoin="round"/>
-          <circle cx="156" cy="84" r="3.2" fill="#fda4af"/>
-
-          <ellipse cx="90" cy="112" rx="48" ry="24" fill="#ffffff" stroke="#2b1838" stroke-width="3.8"/>
-          <path d="M135 114 Q158 108 156 92" fill="none" stroke="#2b1838" stroke-width="4.2" stroke-linecap="round"/>
-
-          <path d="M52 68 L40 28 L76 48 Z" fill="#ffffff" stroke="#2b1838" stroke-width="3.8" stroke-linejoin="round"/>
-          <path d="M128 68 L140 28 L104 48 Z" fill="#ffffff" stroke="#2b1838" stroke-width="3.8" stroke-linejoin="round"/>
-          <path d="M54 62 L46 37 L70 50 Z" fill="#fecdd3"/>
-          <path d="M126 62 L134 37 L110 50 Z" fill="#fecdd3"/>
-
-          <ellipse cx="90" cy="84" rx="46" ry="38" fill="#ffffff" stroke="#2b1838" stroke-width="3.8"/>
-
-          <path d="M60 80 Q69 68 78 80" fill="none" stroke="#2b1838" stroke-width="4" stroke-linecap="round"/>
-          <path d="M102 80 Q111 68 120 80" fill="none" stroke="#2b1838" stroke-width="4" stroke-linecap="round"/>
-
-          <ellipse cx="55" cy="91" rx="9" ry="5.5" fill="#fda4af" opacity="0.9"/>
-          <ellipse cx="125" cy="91" rx="9" ry="5.5" fill="#fda4af" opacity="0.9"/>
-          <path d="M40 84 L50 86 M40 92 L50 91 M140 84 L130 86 M140 92 L130 91" stroke="#2b1838" stroke-width="2.6" stroke-linecap="round"/>
-
-          <polygon points="86,87 94,87 90,92" fill="#fb7185"/>
-          <path d="M77 95 Q84 104 90 95 Q96 104 103 95" fill="none" stroke="#2b1838" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <p id="cute-center-caption" class="cute-center-caption">Đã gửi thành công!</p>
-      <button id="close-cute-modal-btn" type="button" class="cute-close-icon-btn">
-        Xong rồi nè
-      </button>
-    </div>
-  </div>
-
-  <!-- =================================================
-       TRANG 1: PHONG BÌ TRANG TRỌNG & ICON HOÀNG GIA BAY UỐN LƯỢN
-       ================================================= -->
+  <!-- Trang 1: Phong bì -->
   <section id="envelope-stage" class="envelope-stage">
-    <div class="aurora-layer"></div>
-    <div class="royal-rays"></div>
-    <div class="glow-orb orb-gold"></div>
-    <div class="glow-orb orb-cyan"></div>
-    <div class="glow-orb orb-rose"></div>
-    <div class="glow-orb orb-violet"></div>
-    <div id="twinkle-layer" class="twinkle-layer"></div>
-
-    <div class="stage1-roaming-icons" aria-hidden="true">
-      <svg class="roam-icon royal-1" viewBox="0 0 140 120" width="128" height="110">
-        <defs>
-          <linearGradient id="gCrown1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fffbeb"/><stop offset="45%" stop-color="#fde047"/><stop offset="100%" stop-color="#b45309"/>
-          </linearGradient>
-        </defs>
-        <path d="M18 90 L28 36 L55 62 L70 22 L85 62 L112 36 L122 90 Z" fill="url(#gCrown1)" stroke="#fef9c3" stroke-width="2.6" stroke-linejoin="round"/>
-        <rect x="20" y="90" width="100" height="12" rx="6" fill="#f59e0b" stroke="#fef9c3" stroke-width="2.2"/>
-        <circle cx="70" cy="74" r="7.5" fill="#7dd3fc" stroke="#ffffff" stroke-width="2"/>
-        <circle cx="43" cy="77" r="5" fill="#fda4af" stroke="#ffffff" stroke-width="1.6"/>
-        <circle cx="97" cy="77" r="5" fill="#6ee7b7" stroke="#ffffff" stroke-width="1.6"/>
-        <path d="M70 10 L73 19 L82 22 L73 25 L70 34 L67 25 L58 22 L67 19 Z" fill="#ffffff" opacity="0.9"/>
-      </svg>
-
-      <svg class="roam-icon royal-2" viewBox="0 0 140 120" width="126" height="108">
-        <rect x="24" y="30" width="92" height="58" rx="12" fill="#fffef7" stroke="#fde047" stroke-width="3"/>
-        <path d="M26 35 L70 67 L114 35" fill="none" stroke="#eab308" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="99" cy="78" r="13" fill="#e11d48" stroke="#fecdd3" stroke-width="2.4"/>
-        <path d="M99 71 L101 76 L106 78 L101 80 L99 85 L97 80 L92 78 L97 76 Z" fill="#fff1f2"/>
-      </svg>
-
-      <svg class="roam-icon royal-3" viewBox="0 0 130 130" width="120" height="120">
-        <defs>
-          <linearGradient id="gMedal3" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#92400e"/>
-          </linearGradient>
-        </defs>
-        <polygon points="42,14 60,14 60,54 42,44" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.8"/>
-        <polygon points="70,14 88,14 88,44 70,54" fill="#fb7185" stroke="#ffe4e6" stroke-width="1.8"/>
-        <circle cx="65" cy="79" r="32" fill="url(#gMedal3)" stroke="#fffbeb" stroke-width="3"/>
-        <circle cx="65" cy="79" r="24" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-dasharray="4 4"/>
-        <path d="M65 59 L70 72 L84 74 L74 83 L77 97 L65 89 L53 97 L56 83 L46 74 L60 72 Z" fill="#fffbeb"/>
-      </svg>
-
-      <svg class="roam-icon royal-4" viewBox="0 0 130 130" width="118" height="118">
-        <path d="M65 14 C48 33 50 51 65 62 C80 51 82 33 65 14 Z" fill="#fef08a" stroke="#fffbeb" stroke-width="2.2"/>
-        <path d="M65 28 C58 39 59 49 65 55 C71 49 72 39 65 28 Z" fill="#ffffff" opacity="0.85"/>
-        <polygon points="43,62 87,62 77,77 53,77" fill="#fbbf24" stroke="#fef9c3" stroke-width="2.2"/>
-        <rect x="57" y="77" width="16" height="36" rx="5" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
-      </svg>
-
-      <svg class="roam-icon royal-5" viewBox="0 0 140 130" width="124" height="116">
-        <path d="M46 105 C20 86 20 43 48 22" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M94 105 C120 86 120 43 92 22" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>
-        <ellipse cx="31" cy="84" rx="11" ry="5.8" transform="rotate(-26 31 84)" fill="#fef08a"/>
-        <ellipse cx="27" cy="59" rx="11" ry="5.8" transform="rotate(-10 27 59)" fill="#fef08a"/>
-        <ellipse cx="109" cy="84" rx="11" ry="5.8" transform="rotate(26 109 84)" fill="#fef08a"/>
-        <ellipse cx="113" cy="59" rx="11" ry="5.8" transform="rotate(10 113 59)" fill="#fef08a"/>
-        <path d="M70 44 L76 59 L92 61 L80 71 L83 87 L70 78 L57 87 L60 71 L48 61 L64 59 Z" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
-      </svg>
-
-      <svg class="roam-icon royal-6" viewBox="0 0 130 120" width="118" height="110">
-        <defs>
-          <linearGradient id="gGem6" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f0f9ff"/><stop offset="50%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#2dd4bf"/>
-          </linearGradient>
-        </defs>
-        <polygon points="36,24 94,24 116,52 65,104 14,52" fill="url(#gGem6)" fill-opacity="0.72" stroke="#fef08a" stroke-width="3" stroke-linejoin="round"/>
-        <line x1="14" y1="52" x2="116" y2="52" stroke="#ffffff" stroke-width="2.2"/>
-        <polyline points="36,24 48,52 65,104 82,52 94,24" fill="none" stroke="#ffffff" stroke-width="1.8"/>
-      </svg>
-
-      <svg class="roam-icon royal-7" viewBox="0 0 140 120" width="124" height="110">
-        <polygon points="70,20 125,41 70,62 15,41" fill="#fef08a" stroke="#fffbeb" stroke-width="2.8" stroke-linejoin="round"/>
-        <path d="M38 52 L38 79 Q70 94 102 79 L102 52" fill="rgba(254, 249, 195, 0.35)" stroke="#fde047" stroke-width="2.6"/>
-        <path d="M113 45 L119 84" stroke="#7dd3fc" stroke-width="3.6" stroke-linecap="round"/>
-        <circle cx="119" cy="88" r="5" fill="#fef08a"/>
-      </svg>
-
-      <svg class="roam-icon royal-8" viewBox="0 0 130 130" width="116" height="116">
-        <path d="M65 14 C70 46 84 60 116 65 C84 70 70 84 65 116 C60 84 46 70 14 65 C46 60 60 46 65 14 Z" fill="#fef08a" stroke="#fffbeb" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="65" cy="65" r="9" fill="#ffffff"/>
-      </svg>
-    </div>
+    <div class="aurora-layer" aria-hidden="true"></div>
+    <div class="royal-rays" aria-hidden="true"></div>
+    <div class="glow-orb orb-gold" aria-hidden="true"></div>
+    <div class="glow-orb orb-cyan" aria-hidden="true"></div>
+    <div class="glow-orb orb-rose" aria-hidden="true"></div>
+    <div class="glow-orb orb-violet" aria-hidden="true"></div>
+    <div class="twinkle-layer" aria-hidden="true"></div>
+    <div class="stage1-roaming-icons" aria-hidden="true"></div>
 
     <div class="stage-inner">
       <header class="invite-header">
-        <div class="top-tag">✦ COMMENCEMENT LETTER ✦</div>
-        <p class="invite-subtitle">GỬI ĐẾN</p>
-        <h1 id="guest-name" class="invite-guest-name">Bạn Của Tôi</h1>
+        <div class="top-tag">GRADUATION INVITATION</div>
+        <div class="invite-subtitle">THÂN MỜI</div>
+        <h1 class="invite-guest-name" id="guestNameEnvelope">Bạn Của Tôi</h1>
         <div class="gold-divider">
-          <span></span><i>❖</i><span></span>
+          <span></span>
+          <i>✦</i>
+          <span></span>
         </div>
       </header>
 
-      <div
-        id="real-envelope"
-        class="real-envelope"
-        role="button"
-        tabindex="0"
-        aria-label="Nhấn vào con dấu giữa phong bì để mở thư"
-      >
+      <div class="real-envelope" id="realEnvelope" role="button" tabindex="0" aria-label="Mở thiệp tốt nghiệp">
         <div class="env-aura-rim"></div>
         <div class="env-inner-frame"></div>
-
-        <span class="corner-ornament tl"></span>
-        <span class="corner-ornament tr"></span>
-        <span class="corner-ornament bl"></span>
-        <span class="corner-ornament br"></span>
-
+        <div class="corner-ornament tl"></div>
+        <div class="corner-ornament tr"></div>
+        <div class="corner-ornament bl"></div>
+        <div class="corner-ornament br"></div>
         <div class="env-top-flap">
           <div class="flap-gold-trim"></div>
         </div>
-
         <div class="env-left-wing"></div>
         <div class="env-right-wing"></div>
         <div class="env-bottom-pocket">
           <div class="pocket-gold-trim"></div>
         </div>
-
         <div class="env-center-seal">
           <div class="seal-pulse-wave"></div>
           <div class="seal-outer-halo"></div>
           <div class="seal-ring">
             <span class="seal-crest">🎓</span>
-            <span class="seal-text">MỞ THƯ</span>
+            <span class="seal-text">MỞ THIỆP</span>
           </div>
         </div>
       </div>
 
-      <p class="tap-hint">✦ Nhấn vào con dấu giữa phong bì để mở thư ✦</p>
+      <p class="tap-hint">Chạm vào phong bì để mở thư</p>
     </div>
   </section>
 
-  <!-- LỚP TRANG TRẮNG BUNG RỘNG KHI CHUYỂN TRANG -->
+  <!-- Màn trắng chuyển trang -->
   <div id="fullpage-white-veil" class="fullpage-white-veil" aria-hidden="true"></div>
 
-  <!-- =================================================
-       TRANG 2: TỜ GIẤY TRẮNG NHĂN RÁCH THẬT - MỖI DÒNG LÀ 1 VẠCH KẺ
-       ================================================= -->
+  <!-- Trang 2: Bức thư (gộp thành 1 khối đoạn văn tự xuống dòng) -->
   <section id="letter-page" class="page-view hidden">
-    <div class="inv-glow inv-glow-1"></div>
-    <div class="inv-glow inv-glow-2"></div>
+    <div class="inv-glow inv-glow-1" aria-hidden="true"></div>
+    <div class="inv-glow inv-glow-2" aria-hidden="true"></div>
     <div class="letter-shimmer-veil" aria-hidden="true"></div>
-
-    <div class="cute-sparkle-field" aria-hidden="true">
-      <span class="glitter-star gs-1">✦</span>
-      <span class="glitter-star gs-2">✧</span>
-      <span class="glitter-star gs-3">✦</span>
-      <span class="glitter-star gs-4">✧</span>
-      <span class="glitter-star gs-5">✦</span>
-      <span class="glitter-star gs-6">✧</span>
-    </div>
-
-    <div class="letter-roaming-icons" aria-hidden="true">
-      <svg class="letter-fly-icon letter-roam-1" viewBox="0 0 150 150" width="142" height="142">
-        <path d="M28 54 L14 14 L56 34 Z" fill="#fef9c3" stroke="#291838" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M122 54 L136 14 L94 34 Z" fill="#fef9c3" stroke="#291838" stroke-width="4" stroke-linejoin="round"/>
-        <ellipse cx="75" cy="82" rx="52" ry="44" fill="#fffbeb" stroke="#291838" stroke-width="4"/>
-        <circle cx="53" cy="74" r="14" fill="#ffffff" stroke="#291838" stroke-width="3.5"/>
-        <circle cx="97" cy="74" r="14" fill="#ffffff" stroke="#291838" stroke-width="3.5"/>
-        <circle cx="53" cy="75" r="5" fill="#291838"/>
-        <circle cx="97" cy="75" r="5" fill="#291838"/>
-        <circle cx="55" cy="72" r="2" fill="#ffffff"/>
-        <circle cx="99" cy="72" r="2" fill="#ffffff"/>
-        <ellipse cx="75" cy="96" rx="10" ry="12" fill="#fb7185" stroke="#291838" stroke-width="3.2"/>
-        <path d="M32 84 L44 86 M32 92 L44 91 M118 84 L106 86 M118 92 L106 91" stroke="#291838" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-
-      <svg class="letter-fly-icon letter-roam-2" viewBox="0 0 150 150" width="136" height="136">
-        <ellipse cx="32" cy="48" rx="18" ry="26" transform="rotate(-20 32 48)" fill="#fde68a" stroke="#291838" stroke-width="4"/>
-        <ellipse cx="118" cy="48" rx="18" ry="26" transform="rotate(20 118 48)" fill="#fde68a" stroke="#291838" stroke-width="4"/>
-        <ellipse cx="75" cy="82" rx="48" ry="43" fill="#fef3c7" stroke="#291838" stroke-width="4"/>
-        <path d="M46 72 Q55 62 64 72" fill="none" stroke="#291838" stroke-width="4" stroke-linecap="round"/>
-        <path d="M86 72 Q95 62 104 72" fill="none" stroke="#291838" stroke-width="4" stroke-linecap="round"/>
-        <rect x="49" y="88" width="52" height="20" rx="10" fill="#ffffff" stroke="#291838" stroke-width="3.5"/>
-        <line x1="62" y1="88" x2="62" y2="108" stroke="#291838" stroke-width="2.5"/>
-        <line x1="75" y1="88" x2="75" y2="108" stroke="#291838" stroke-width="2.5"/>
-        <line x1="88" y1="88" x2="88" y2="108" stroke="#291838" stroke-width="2.5"/>
-      </svg>
-
-      <svg class="letter-fly-icon letter-roam-3" viewBox="0 0 150 150" width="134" height="134">
-        <polygon points="75,24 124,42 75,60 26,42" fill="#1e293b" stroke="#291838" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M75 44 L93 78 L128 83 L103 108 L109 142 L75 125 L41 142 L47 108 L22 83 L57 78 Z" fill="#fef08a" stroke="#eab308" stroke-width="3.8" stroke-linejoin="round"/>
-        <circle cx="62" cy="96" r="5" fill="#291838"/>
-        <path d="M82 96 Q88 90 94 96" fill="none" stroke="#291838" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M66 108 Q75 117 84 108" fill="none" stroke="#291838" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-
-      <svg class="letter-fly-icon letter-roam-4" viewBox="0 0 150 150" width="142" height="142">
-        <ellipse cx="52" cy="34" rx="12" ry="28" transform="rotate(-12 52 34)" fill="#ffffff" stroke="#291838" stroke-width="3.8"/>
-        <ellipse cx="98" cy="34" rx="12" ry="28" transform="rotate(12 98 34)" fill="#ffffff" stroke="#291838" stroke-width="3.8"/>
-        <ellipse cx="75" cy="88" rx="48" ry="40" fill="#fff5f9" stroke="#291838" stroke-width="4"/>
-        <circle cx="56" cy="82" r="6.5" fill="#291838"/>
-        <circle cx="94" cy="82" r="6.5" fill="#291838"/>
-        <circle cx="58" cy="79" r="2.4" fill="#ffffff"/>
-        <circle cx="96" cy="79" r="2.4" fill="#ffffff"/>
-        <ellipse cx="42" cy="94" rx="11" ry="6.5" fill="#fda4af"/>
-        <ellipse cx="108" cy="94" rx="11" ry="6.5" fill="#fda4af"/>
-        <path d="M62 96 Q75 110 88 96 Z" fill="#fb7185" stroke="#291838" stroke-width="3.2" stroke-linejoin="round"/>
-      </svg>
-
-      <svg class="letter-fly-icon letter-roam-5" viewBox="0 0 150 150" width="136" height="136">
-        <circle cx="75" cy="36" r="23" fill="#fbcfe8" stroke="#291838" stroke-width="3.5"/>
-        <circle cx="110" cy="60" r="23" fill="#bae6fd" stroke="#291838" stroke-width="3.5"/>
-        <circle cx="96" cy="102" r="23" fill="#fef08a" stroke="#291838" stroke-width="3.5"/>
-        <circle cx="54" cy="102" r="23" fill="#bbf7d0" stroke="#291838" stroke-width="3.5"/>
-        <circle cx="40" cy="60" r="23" fill="#e9d5ff" stroke="#291838" stroke-width="3.5"/>
-        <circle cx="75" cy="74" r="31" fill="#ffffff" stroke="#291838" stroke-width="3.8"/>
-        <circle cx="63" cy="70" r="5" fill="#291838"/>
-        <circle cx="87" cy="70" r="5" fill="#291838"/>
-        <path d="M60 82 Q75 98 90 82 Z" fill="#f43f5e" stroke="#291838" stroke-width="3" stroke-linejoin="round"/>
-      </svg>
-
-      <svg class="letter-fly-icon letter-roam-6" viewBox="0 0 150 150" width="134" height="134">
-        <path d="M75 124 C24 90 16 48 44 30 C60 20 71 32 75 41 C79 32 90 20 106 30 C134 48 126 90 75 124 Z" fill="#fda4af" stroke="#291838" stroke-width="4" stroke-linejoin="round"/>
-        <circle cx="60" cy="70" r="5.5" fill="#291838"/>
-        <circle cx="90" cy="70" r="5.5" fill="#291838"/>
-        <path d="M64 84 Q75 94 86 84" fill="none" stroke="#291838" stroke-width="3.6" stroke-linecap="round"/>
-      </svg>
-    </div>
+    <div class="cute-sparkle-field" aria-hidden="true"></div>
+    <div class="letter-roaming-icons" aria-hidden="true"></div>
 
     <div class="page-wrapper letter-page-wrapper">
-      <article class="letter-sheet-page real-paper-sheet crumpled-white-paper">
-        <span class="paper-tape" aria-hidden="true"></span>
-        <span class="paper-margin-line" aria-hidden="true"></span>
+      <article class="real-paper-sheet crumpled-white-paper">
+        <div class="paper-tape" aria-hidden="true"></div>
+        <div class="paper-margin-line" aria-hidden="true"></div>
 
-        <div class="letter-lined-body">
-          <div class="letter-line is-greeting">
-            <span>Gửi <span id="letter-guest-name" class="paper-guest-name">bạn</span> nè,</span>
-          </div>
+        <div class="letter-lined-body" id="letterBody">
+          <p class="letter-greeting">
+            Gửi <span class="paper-guest-name" id="guestNamePaper">Bạn Của Tôi</span> nè,
+          </p>
 
-          <div class="letter-line"><span>Tui sắp tốt nghiệp rồi nè 🎉. Vui lắm mà cũng hơi bận</span></div>
-          <div class="letter-line"><span>rộn một xíu, cơ mà hôm làm lễ trường hạn chế người</span></div>
-          <div class="letter-line"><span>ra vào nên tui tạm chưa mời bạn vô trường chơi chung</span></div>
-          <div class="letter-line"><span>hôm đó nha.</span></div>
+          <p class="letter-paragraph">
+            Tui sắp tốt nghiệp rồi nè. Vui lắm mà cũng hơi bận rộn một xíu, cơ mà hôm làm lễ trường hạn chế người ra vào nên tui tạm chưa mời bạn vô trường chơi chung hôm đó nha.
+          </p>
 
-          <div class="letter-line is-spacer" aria-hidden="true"></div>
-
-          <div class="letter-line"><span>Tui tính để bữa nào rảnh rang, trời mát mẻ hơn sẽ rủ</span></div>
-          <div class="letter-line"><span>đi ăn uống, cà phê hay tụ họp bù sau cho thoải mái,</span></div>
-          <div class="letter-line"><span>khỏi phải chen chúc hay đứng nắng đợi lâu. Khi nào</span></div>
-          <div class="letter-line"><span>lên kế hoạch đi chơi mình sẽ báo trước 1,2 tuần nên</span></div>
-          <div class="letter-line"><span>khỏi lo nha. Mà khỏi cần quà cáp hay hoa gì hết trơn á,</span></div>
-          <div class="letter-line"><span>gửi lời chúc là tui thấy vui lắm rồi 💛!</span></div>
-
-          <div class="letter-line is-spacer" aria-hidden="true"></div>
-          <div class="letter-line is-empty" aria-hidden="true"></div>
+          <p class="letter-paragraph">
+            Tui tính để bữa nào rảnh rang, trời mát mẻ hơn sẽ rủ đi ăn uống, cà phê hay tụ họp bù sau cho thoải mái, khỏi phải chen chúc hay đứng nắng đợi lâu. Khi nào lên kế hoạch đi chơi mình sẽ báo trước 1, 2 tuần nên khỏi lo nha. Mà khỏi cần quà cáp hay hoa gì hết trơn á, gửi lời chúc là tui thấy vui lắm rồi!
+          </p>
         </div>
 
-        <div class="page-actions-row">
-          <button type="button" id="done-reading-btn" class="btn-next-page">
-            hãy gửi lời chúc cho mình nhé !!
-          </button>
-        </div>
-
-        <span class="paper-torn-edge" aria-hidden="true"></span>
+        <div class="paper-torn-edge" aria-hidden="true"></div>
       </article>
+
+      <div class="page-actions-row">
+        <button type="button" class="btn-next-page" id="btnToWishesPage">
+          hãy gửi lời chúc cho mình nhé !!
+        </button>
+      </div>
     </div>
   </section>
 
-  <!-- =================================================
-       TRANG 3: NHẸ DỊU KEM - XANH NGỌC, ẢNH TỐT NGHIỆP TOÀN BỘ RỒI TỚI KHUNG LỜI CHÚC
-       ================================================= -->
+  <!-- Trang 3: Lời chúc -->
   <section id="wishes-page" class="page-view dreamy-soft-page hidden">
     <div class="dreamy-bokeh-layer" aria-hidden="true">
-      <span class="bokeh-orb b-1"></span>
-      <span class="bokeh-orb b-2"></span>
-      <span class="bokeh-orb b-3"></span>
-      <span class="bokeh-orb b-4"></span>
-      <span class="bokeh-orb b-5"></span>
+      <div class="bokeh-orb b-1"></div>
+      <div class="bokeh-orb b-2"></div>
+      <div class="bokeh-orb b-3"></div>
+      <div class="bokeh-orb b-4"></div>
+      <div class="bokeh-orb b-5"></div>
     </div>
 
-    <div class="cute-sparkle-field" aria-hidden="true">
-      <span class="glitter-star gs-1">✦</span>
-      <span class="glitter-star gs-2">✧</span>
-      <span class="glitter-star gs-3">✦</span>
-      <span class="glitter-star gs-4">✧</span>
-      <span class="glitter-star gs-5">✦</span>
-      <span class="glitter-star gs-6">✧</span>
-    </div>
-
-    <div class="side-sticker-layer" aria-hidden="true">
-      <svg class="sticker-item s-left-1" viewBox="0 0 150 150" width="144" height="144">
-        <ellipse cx="52" cy="34" rx="12" ry="28" transform="rotate(-12 52 34)" fill="#ffffff" stroke="#0d9488" stroke-width="4"/>
-        <ellipse cx="98" cy="34" rx="12" ry="28" transform="rotate(12 98 34)" fill="#ffffff" stroke="#0d9488" stroke-width="4"/>
-        <ellipse cx="75" cy="88" rx="48" ry="40" fill="#f0fdfa" stroke="#0d9488" stroke-width="4"/>
-        <circle cx="56" cy="82" r="6.5" fill="#1e293b"/>
-        <circle cx="94" cy="82" r="6.5" fill="#1e293b"/>
-        <circle cx="58" cy="79" r="2.4" fill="#fff"/>
-        <circle cx="96" cy="79" r="2.4" fill="#fff"/>
-        <path d="M62 96 Q75 108 88 96" fill="none" stroke="#1e293b" stroke-width="3.6" stroke-linecap="round"/>
-      </svg>
-
-      <svg class="sticker-item s-left-2" viewBox="0 0 150 150" width="136" height="136">
-        <circle cx="75" cy="76" r="46" fill="#fef9c3" stroke="#eab308" stroke-width="4"/>
-        <path d="M50 68 Q58 58 66 68" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
-        <path d="M84 68 Q92 58 100 68" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
-        <path d="M56 86 Q75 104 94 86 Z" fill="#f59e0b" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
-      </svg>
-
-      <svg class="sticker-item s-left-3" viewBox="0 0 150 150" width="134" height="134">
-        <path d="M75 18 L94 56 L136 62 L105 91 L113 132 L75 112 L37 132 L45 91 L14 62 L56 56 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="4" stroke-linejoin="round"/>
-        <circle cx="61" cy="76" r="5" fill="#1e293b"/>
-        <circle cx="89" cy="76" r="5" fill="#1e293b"/>
-        <path d="M66 88 Q75 96 84 88" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-
-      <svg class="sticker-item s-right-1" viewBox="0 0 150 150" width="144" height="144">
-        <path d="M30 56 L16 16 L58 36 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M120 56 L134 16 L92 36 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="4" stroke-linejoin="round"/>
-        <ellipse cx="75" cy="84" rx="50" ry="42" fill="#f0f9ff" stroke="#0284c7" stroke-width="4"/>
-        <circle cx="54" cy="78" r="7" fill="#1e293b"/>
-        <circle cx="96" cy="78" r="7" fill="#1e293b"/>
-        <circle cx="56" cy="75" r="2.6" fill="#fff"/>
-        <circle cx="98" cy="75" r="2.6" fill="#fff"/>
-        <path d="M62 94 Q75 105 88 94" fill="none" stroke="#1e293b" stroke-width="3.6" stroke-linecap="round"/>
-      </svg>
-
-      <svg class="sticker-item s-right-2" viewBox="0 0 150 150" width="136" height="136">
-        <circle cx="36" cy="42" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
-        <circle cx="114" cy="42" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
-        <ellipse cx="75" cy="84" rx="48" ry="42" fill="#fffbeb" stroke="#d97706" stroke-width="4"/>
-        <circle cx="56" cy="78" r="6" fill="#1e293b"/>
-        <circle cx="94" cy="78" r="6" fill="#1e293b"/>
-        <path d="M63 92 Q75 102 87 92" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-      </svg>
-
-      <svg class="sticker-item s-right-3" viewBox="0 0 150 150" width="134" height="134">
-        <circle cx="75" cy="36" r="22" fill="#a7f3d0" stroke="#059669" stroke-width="3.8"/>
-        <circle cx="110" cy="60" r="22" fill="#fef08a" stroke="#d97706" stroke-width="3.8"/>
-        <circle cx="96" cy="102" r="22" fill="#bae6fd" stroke="#0284c7" stroke-width="3.8"/>
-        <circle cx="54" cy="102" r="22" fill="#d9f99d" stroke="#65a30d" stroke-width="3.8"/>
-        <circle cx="40" cy="60" r="22" fill="#99f6e4" stroke="#0d9488" stroke-width="3.8"/>
-        <circle cx="75" cy="74" r="30" fill="#ffffff" stroke="#059669" stroke-width="3.8"/>
-        <circle cx="63" cy="70" r="4.8" fill="#1e293b"/>
-        <circle cx="87" cy="70" r="4.8" fill="#1e293b"/>
-        <path d="M64 82 Q75 92 86 82" fill="none" stroke="#1e293b" stroke-width="3.4" stroke-linecap="round"/>
-      </svg>
-    </div>
+    <div class="side-sticker-layer" aria-hidden="true"></div>
+    <div class="wish-ambient-stage" id="wishAmbientStage" aria-hidden="true"></div>
 
     <div class="page-wrapper relax-wrap">
-      <div class="relax-header">
-        <span class="relax-tag">✦ GÓC LỜI CHÚC NHẸ NHÀNG ✦</span>
-        <h2 class="relax-title">Lời Chúc Tốt Nghiệp</h2>
-        <p class="relax-desc">Thả vài dòng cho vui thôi nè, chữ sẽ bay nhẹ khắp màn hình luôn~</p>
-      </div>
+      <header class="relax-header">
+        <span class="relax-tag">GRADUATION WISHES</span>
+        <h2 class="relax-title">Góc Lời Chúc</h2>
+        <p class="relax-desc">Để lại vài dòng nhắn gửi cho chặng đường mới của mình nha.</p>
+      </header>
 
-      <div id="graduation-photo-slot" class="graduation-photo-slot graduation-photo-full has-photo">
-        <img id="graduation-photo-img" src="anh-tot-nghiep.png" alt="Ảnh tốt nghiệp của mình" class="graduation-photo-img">
+      <div class="graduation-photo-slot graduation-photo-full has-photo" id="graduationPhotoSlot">
+        <img src="anh-tot-nghiep.png" alt="Ảnh tốt nghiệp" class="graduation-photo-img">
         <div class="graduation-photo-placeholder">
-          <span class="photo-slot-badge">🎓 KHOẢNH KHẮC TỐT NGHIỆP</span>
-          <p class="photo-slot-note">Gắn ảnh tốt nghiệp của bạn vào thẻ <code>#graduation-photo-img</code> tại đây nhé</p>
+          <span class="photo-slot-badge">ẢNH TỐT NGHIỆP</span>
+          <p class="photo-slot-note">Đặt file <code>anh-tot-nghiep.png</code> cùng thư mục với <code>index.html</code>.</p>
         </div>
       </div>
 
-      <form id="wish-form" class="relax-form">
-        <input type="text" id="wish-sender" class="relax-input" placeholder="Tên của bạn..." maxlength="40" required>
-        <textarea id="wish-message" class="relax-textarea" rows="3" placeholder="Chúc Giáp gì thì viết tự nhiên vô đây nha..." maxlength="260" required></textarea>
-        <button type="submit" id="submit-wish-btn" class="btn-relax-send">Thả lời chúc nè 💛</button>
+      <form class="relax-form" id="wishForm">
+        <input type="text" id="senderInput" class="relax-input" placeholder="Tên của bạn..." maxlength="60" required>
+        <textarea id="wishInput" class="relax-textarea" rows="3" placeholder="Viết lời chúc của bạn..." maxlength="400" required></textarea>
+        <button type="submit" class="btn-relax-send">Gửi lời chúc</button>
       </form>
 
-      <div id="wishes-feed" class="relax-feed">
-        <p class="empty-relax">Chưa có lời chúc nào hết, mở hàng nhẹ nhàng đi bạn ơi~</p>
+      <div class="relax-feed" id="wishesFeed"></div>
+
+      <div class="page-actions-row">
+        <button type="button" class="btn-next-page" id="btnBackToLetter">
+          Quay lại đọc thư
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- NÚT BẬT / TẮT NHẠC NỀN -->
-  <button id="music-toggle-btn" type="button" class="music-toggle-btn hidden" aria-label="Bật hoặc tắt nhạc nền">
-    🎵 Nhạc: Đang phát
+  <!-- Nút nhạc -->
+  <button type="button" id="musicToggleBtn" class="music-toggle-btn is-muted" aria-label="Bật hoặc tắt nhạc">
+    🎵 Nhạc: Tạm dừng
   </button>
 
-  <script type="module">
-    const MUSIC_FILES = ["nhac-tot-nghiep.mp4", "nhac-tot-nghiep.mp3"];
-
-    const audioEl = document.getElementById('bg-music-audio');
-    const musicToggleBtn = document.getElementById('music-toggle-btn');
-    let currentMusicIndex = 0;
-
-    audioEl.volume = 0.5;
-    audioEl.loop = true;
-
-    function setMusicSource(index) {
-      if (index >= MUSIC_FILES.length) return;
-      currentMusicIndex = index;
-      audioEl.src = MUSIC_FILES[index];
-      audioEl.load();
-    }
-
-    function updateMusicButtonUI() {
-      const playing = !audioEl.paused;
-      musicToggleBtn.textContent = playing ? "🎵 Nhạc: Đang phát" : "🔇 Nhạc: Tạm dừng";
-      musicToggleBtn.classList.toggle('is-muted', !playing);
-    }
-
-    async function playMp3Music() {
-      if (!audioEl.src) setMusicSource(currentMusicIndex);
-      try {
-        await audioEl.play();
-      } catch (err) {
-        console.warn("Không phát được nhạc hoặc trình duyệt chờ tương tác:", err);
-      }
-      updateMusicButtonUI();
-    }
-
-    audioEl.addEventListener('error', () => {
-      console.warn("Lỗi tải file nhạc:", audioEl.src, audioEl.error);
-      if (currentMusicIndex + 1 < MUSIC_FILES.length) {
-        setMusicSource(currentMusicIndex + 1);
-      } else {
-        updateMusicButtonUI();
-      }
-    });
-
-    audioEl.addEventListener('play', updateMusicButtonUI);
-    audioEl.addEventListener('pause', updateMusicButtonUI);
-
-    setMusicSource(0);
-
-    musicToggleBtn.addEventListener('click', async () => {
-      if (audioEl.paused) {
-        await playMp3Music();
-      } else {
-        audioEl.pause();
-        updateMusicButtonUI();
-      }
-    });
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const guestNameParam = urlParams.get('ten');
-    const guestNameEl = document.getElementById('guest-name');
-    const letterGuestNameEl = document.getElementById('letter-guest-name');
-    const wishSenderEl = document.getElementById('wish-sender');
-
-    function fitGuestNameSize(name) {
-      const len = name.length;
-      guestNameEl.classList.toggle('is-long-name', len >= 14);
-      guestNameEl.classList.toggle('is-very-long-name', len >= 22);
-    }
-
-    function syncGuestNameEverywhere(name) {
-      const cleanName = (name || '').trim();
-      if (!cleanName) return;
-      guestNameEl.textContent = cleanName;
-      letterGuestNameEl.textContent = cleanName;
-      wishSenderEl.value = cleanName;
-      fitGuestNameSize(cleanName);
-    }
-
-    if (guestNameParam && guestNameParam.trim() !== "") {
-      syncGuestNameEverywhere(guestNameParam);
-    } else {
-      syncGuestNameEverywhere(guestNameEl.textContent);
-    }
-
-    const gradPhotoSlot = document.getElementById('graduation-photo-slot');
-    const gradPhotoImg = document.getElementById('graduation-photo-img');
-    if (gradPhotoImg && gradPhotoSlot) {
-      const hasSrc = Boolean(gradPhotoImg.getAttribute('src') && gradPhotoImg.getAttribute('src').trim() !== '');
-      gradPhotoSlot.classList.toggle('has-photo', hasSrc);
-      gradPhotoImg.addEventListener('load', () => {
-        if (gradPhotoImg.getAttribute('src')) {
-          gradPhotoSlot.classList.add('has-photo');
-        }
-      });
-      gradPhotoImg.addEventListener('error', () => {
-        gradPhotoSlot.classList.remove('has-photo');
-      });
-    }
-
-    const wavyMistLayer = document.getElementById('wavy-mist-layer');
-    const mistSymbols = ['✦', '✧', '🫧', '✨'];
-    for (let i = 0; i < 26; i++) {
-      const node = document.createElement('span');
-      const isSymbol = i % 3 === 0;
-      node.className = isSymbol ? 'wavy-glyph' : 'wavy-blur-cloud';
-
-      if (isSymbol) {
-        node.textContent = mistSymbols[i % mistSymbols.length];
-        node.style.fontSize = `${16 + Math.random() * 14}px`;
-      } else {
-        const dim = 44 + Math.random() * 82;
-        node.style.width = `${dim}px`;
-        node.style.height = `${dim}px`;
-      }
-
-      node.style.left = `${Math.random() * 100}%`;
-      node.style.animationDuration = `${8 + Math.random() * 8}s`;
-      node.style.animationDelay = `${-(Math.random() * 12)}s`;
-      wavyMistLayer.appendChild(node);
-    }
-
-    const twinkleLayer = document.getElementById('twinkle-layer');
-    const sparkleColors = ['#fef08a', '#fbbf24', '#38bdf8', '#5eead4', '#ffffff'];
-
-    for (let i = 0; i < 60; i++) {
-      const star = document.createElement('span');
-      star.classList.add('twinkle-star');
-      const size = Math.random() * 6.5 + 3;
-      const color = sparkleColors[i % sparkleColors.length];
-      star.style.width = `${size}px`;
-      star.style.height = `${size}px`;
-      star.style.top = `${Math.random() * 100}%`;
-      star.style.left = `${Math.random() * 100}%`;
-      star.style.background = color;
-      star.style.boxShadow = `0 0 14px ${color}, 0 0 26px ${color}`;
-      star.style.animationDuration = `${Math.random() * 1.9 + 1.3}s`;
-      star.style.animationDelay = `${Math.random() * 2}s`;
-      twinkleLayer.appendChild(star);
-    }
-
-    const realEnvelope = document.getElementById('real-envelope');
-    const inviteHeader = document.querySelector('.invite-header');
-    const tapHint = document.querySelector('.tap-hint');
-    const whiteVeil = document.getElementById('fullpage-white-veil');
-    const envelopeStage = document.getElementById('envelope-stage');
-    const wishAmbientStage = document.getElementById('wish-ambient-stage');
-    const doneReadingBtn = document.getElementById('done-reading-btn');
-    const comicOverlay = document.getElementById('comic-transition-overlay');
-
-    const pagesMap = {
-      letter: document.getElementById('letter-page'),
-      wishes: document.getElementById('wishes-page')
-    };
-
-    const allInnerPages = Object.values(pagesMap);
-    let isOpeningEnvelope = false;
-    let isSwitchingPage = false;
-
-    function syncPageThemeAttr(pageKey) {
-      document.body.setAttribute('data-active-page', pageKey);
-    }
-    syncPageThemeAttr('envelope');
-
-    function showPage(key) {
-      const targetPage = pagesMap[key];
-      if (!targetPage) return;
-
-      allInnerPages.forEach((page) => {
-        if (page === targetPage) {
-          page.classList.remove('hidden');
-          requestAnimationFrame(() => {
-            page.classList.add('is-visible');
-          });
-        } else {
-          page.classList.remove('is-visible');
-          page.classList.add('hidden');
-        }
-      });
-
-      syncPageThemeAttr(key);
-      wishAmbientStage.classList.toggle('hidden', key !== 'wishes');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-
-    async function openEnvelopeToLetter() {
-      if (isOpeningEnvelope) return;
-      isOpeningEnvelope = true;
-
-      playMp3Music();
-
-      realEnvelope.classList.add('is-opening');
-      inviteHeader.classList.add('is-fading');
-      tapHint.classList.add('is-fading');
-
-      setTimeout(() => {
-        whiteVeil.style.display = 'block';
-        whiteVeil.classList.add('is-expanding');
-      }, 180);
-
-      setTimeout(() => {
-        envelopeStage.style.display = 'none';
-        musicToggleBtn.classList.remove('hidden');
-        showPage('letter');
-      }, 720);
-
-      setTimeout(() => {
-        whiteVeil.classList.add('is-fading-out');
-      }, 820);
-
-      setTimeout(() => {
-        whiteVeil.classList.remove('is-expanding');
-        whiteVeil.style.display = 'none';
-      }, 1550);
-    }
-
-    realEnvelope.addEventListener('click', openEnvelopeToLetter);
-    realEnvelope.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openEnvelopeToLetter();
-      }
-    });
-
-    doneReadingBtn.addEventListener('click', () => {
-      if (isSwitchingPage) return;
-      isSwitchingPage = true;
-
-      comicOverlay.classList.remove('hidden');
-
-      setTimeout(() => {
-        comicOverlay.classList.add('is-leaving');
-        whiteVeil.style.display = 'block';
-        whiteVeil.classList.remove('is-fading-out');
-        requestAnimationFrame(() => {
-          whiteVeil.classList.add('is-expanding');
-        });
-      }, 2600);
-
-      setTimeout(() => {
-        comicOverlay.classList.add('hidden');
-        comicOverlay.classList.remove('is-leaving');
-        showPage('wishes');
-      }, 3050);
-
-      setTimeout(() => {
-        whiteVeil.classList.add('is-fading-out');
-      }, 3150);
-
-      setTimeout(() => {
-        whiteVeil.classList.remove('is-expanding');
-        whiteVeil.style.display = 'none';
-        isSwitchingPage = false;
-      }, 3750);
-    });
-
-    const cuteCenterModal = document.getElementById('cute-center-modal');
-    const cuteCenterCaption = document.getElementById('cute-center-caption');
-    const closeCuteModalBtn = document.getElementById('close-cute-modal-btn');
-
-    function escapeHTML(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    const FULLSCREEN_LANES = [9, 26, 45, 65, 84];
-    const MAX_PER_LANE = 2;
-
-    function renderAmbientFullPageWishes(list) {
-      if (!wishAmbientStage) return;
-
-      if (!list || list.length === 0) {
-        wishAmbientStage.innerHTML = '';
-        return;
-      }
-
-      const recentWishes = [...list]
-        .sort((a, b) => b.createdAt - a.createdAt)
-        .slice(0, FULLSCREEN_LANES.length * MAX_PER_LANE);
-
-      const laneCounts = new Array(FULLSCREEN_LANES.length).fill(0);
-      const flyers = [];
-
-      recentWishes.forEach((item, idx) => {
-        const laneIdx = idx % FULLSCREEN_LANES.length;
-        if (laneCounts[laneIdx] >= MAX_PER_LANE) return;
-
-        const slotInLane = laneCounts[laneIdx]++;
-        const topPct = FULLSCREEN_LANES[laneIdx];
-        const goesRightToLeft = laneIdx % 2 === 1;
-        const dirClass = goesRightToLeft ? 'fly-rtl' : 'fly-ltr';
-        const duration = 16 + laneIdx * 1.6;
-        const delay = -(slotInLane * (duration / MAX_PER_LANE) + laneIdx * 1.3);
-
-        flyers.push(`
-          <div
-            class="fullscreen-wish-flyer ${dirClass}"
-            style="top: ${topPct}%; animation-duration: ${duration}s; animation-delay: ${delay}s;"
-          >
-            <span class="cute-fly-dot" style="animation-delay: ${-(idx * 0.35)}s;">✦</span>
-            <strong class="fly-sender">${escapeHTML(item.name)}:</strong>
-            <span class="fly-msg">${escapeHTML(item.message)}</span>
-          </div>
-        `);
-      });
-
-      wishAmbientStage.innerHTML = flyers.join('');
-    }
-
-    function openCuteCenterPopup(text) {
-      if (!cuteCenterModal) return;
-      cuteCenterCaption.textContent = text;
-      cuteCenterModal.classList.remove('hidden');
-    }
-
-    function closeCuteCenterPopup() {
-      if (!cuteCenterModal) return;
-      cuteCenterModal.classList.add('hidden');
-    }
-
-    closeCuteModalBtn.addEventListener('click', closeCuteCenterPopup);
-    cuteCenterModal.addEventListener('click', (e) => {
-      if (e.target === cuteCenterModal) {
-        closeCuteCenterPopup();
-      }
-    });
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCdDtSECMRX5fxhGwpb8MzvFJAYHadqttw",
-      authDomain: "thiep-tot-nghiep-e1541.firebaseapp.com",
-      databaseURL: "https://thiep-tot-nghiep-e1541-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "thiep-tot-nghiep-e1541",
-    };
-
-    const useFirebase = Boolean(firebaseConfig.databaseURL);
-    const wishesFeed = document.getElementById('wishes-feed');
-    const wishForm = document.getElementById('wish-form');
-
-    function formatTime(ts) {
-      return new Date(ts).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-    }
-
-    function renderWishes(list) {
-      renderAmbientFullPageWishes(list);
-
-      if (!list || list.length === 0) {
-        wishesFeed.innerHTML = `<p class="empty-relax">Chưa có lời chúc nào hết, mở hàng nhẹ nhàng đi bạn ơi~</p>`;
-        return;
-      }
-
-      const sorted = [...list].sort((a, b) => b.createdAt - a.createdAt);
-      wishesFeed.innerHTML = sorted.map((item, index) => `
-        <article class="relax-wish-row ${index === 0 ? 'is-latest' : ''}">
-          <div class="relax-row-top">
-            <span class="relax-sender">✦ ${escapeHTML(item.name)}</span>
-            <span class="relax-time">${formatTime(item.createdAt)}</span>
-          </div>
-          <p class="relax-text">"${escapeHTML(item.message)}"</p>
-        </article>
-      `).join('');
-    }
-
-    let submitWishToStore;
-
-    if (useFirebase) {
-      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-      const { getDatabase, ref, push, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
-
-      const app = initializeApp(firebaseConfig);
-      const db = getDatabase(app);
-      const wishesRef = ref(db, 'graduation_wishes');
-
-      onValue(wishesRef, (snap) => {
-        const val = snap.val();
-        renderWishes(val ? Object.values(val) : []);
-      });
-
-      submitWishToStore = async (name, message) => {
-        await push(wishesRef, { name, message, createdAt: Date.now() });
-      };
-    } else {
-      const WISH_KEY = 'grad_3pages_wishes_v5';
-      let localWishes = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
-      renderWishes(localWishes);
-
-      submitWishToStore = async (name, message) => {
-        localWishes.push({ name, message, createdAt: Date.now() });
-        localStorage.setItem(WISH_KEY, JSON.stringify(localWishes));
-        renderWishes(localWishes);
-      };
-    }
-
-    wishForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const messageEl = document.getElementById('wish-message');
-      const btnEl = document.getElementById('submit-wish-btn');
-
-      const name = wishSenderEl.value.trim();
-      const message = messageEl.value.trim();
-      if (!name || !message) return;
-
-      btnEl.disabled = true;
-      btnEl.textContent = "Đang gửi...";
-
-      try {
-        await submitWishToStore(name, message);
-        openCuteCenterPopup(`${name} ơi, lời chúc đang bay khắp màn hình rồi nè!`);
-        messageEl.value = "";
-      } catch (err) {
-        alert("Gửi chưa thành công, thử lại giúp mình nhé!");
-        console.error(err);
-      } finally {
-        btnEl.disabled = false;
-        btnEl.textContent = "Thả lời chúc nè 💛";
-      }
-    });
-  </script>
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="nhac-tot-nghiep.mp4" type="audio/mp4">
+    <source src="nhac-tot-nghiep.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Popup thông báo -->
+  <div id="cuteCenterModal" class="cute-center-modal hidden" role="dialog" aria-modal="true">
+    <div class="cute-center-card">
+      <div class="cute-center-badge">🎓</div>
+      <p class="cute-center-caption" id="cuteModalText">Cảm ơn lời chúc của bạn nhiều nha!</p>
+      <button type="button" class="cute-close-icon-btn" id="closeCuteModalBtn">Đóng</button>
+    </div>
+  </div>
 </body>
 </html>

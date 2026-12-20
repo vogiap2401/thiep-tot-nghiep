@@ -974,41 +974,35 @@ body[data-active-page="wishes"] .wavy-glyph {
 .letter-lined-body {
   position: relative;
   z-index: 2;
-}
-
-.letter-line {
-  display: flex;
-  align-items: flex-end;
-  min-height: 38px;
-  padding: 6px 6px 4px 4px;
-  border-bottom: 1.5px solid rgba(128, 106, 86, 0.28);
   font-family: 'Nunito', sans-serif;
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1.35;
   color: #2f241d;
 }
 
-.letter-line span {
-  display: block;
-  width: 100%;
-}
-
-.letter-line.is-greeting {
-  min-height: 44px;
-  font-size: 1.3rem;
+.letter-greeting {
+  font-size: 1.28rem;
   font-weight: 800;
   color: #211711;
+  line-height: 1.5;
+  margin-bottom: 18px;
 }
 
-.letter-line.is-spacer,
-.letter-line.is-empty {
-  min-height: 38px;
+.letter-paragraph {
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.85;
+  text-align: left;
+  text-indent: 1.5em;
+  margin-bottom: 16px;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.letter-paragraph:last-child {
+  margin-bottom: 0;
 }
 
 .paper-guest-name {
-  display: inline !important;
-  width: auto !important;
+  display: inline;
   color: #7c3f14;
   background: rgba(255, 252, 245, 0.92);
   padding: 1px 12px;
@@ -1385,11 +1379,7 @@ body[data-active-page="wishes"] .wavy-glyph {
   .invite-guest-name.is-very-long-name { font-size: clamp(1.4rem, 6vw, 1.9rem); }
 
   .real-paper-sheet.crumpled-white-paper {
-    padding: 34px 14px 28px 30px;
-    background-image:
-      radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.9), transparent 42%),
-      radial-gradient(circle at 84% 78%, rgba(212, 198, 178, 0.34), transparent 48%),
-      linear-gradient(176deg, #ffffff 0%, #faf7f1 55%, #f1eadf 100%);
+    padding: 34px 16px 28px 32px;
   }
 
   .paper-tape {
@@ -1398,38 +1388,19 @@ body[data-active-page="wishes"] .wavy-glyph {
   }
 
   .paper-margin-line {
-    left: 20px;
+    left: 22px;
   }
 
-  .letter-lined-body {
-    display: block;
-    word-break: normal;
-    overflow-wrap: break-word;
+  .letter-greeting {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
   }
 
-  .letter-line {
-    display: block;
-    height: auto;
-    min-height: 0;
-    padding: 4px 2px;
-    font-size: 0.92rem;
-    line-height: 1.65;
-    white-space: normal;
-    border-bottom: 1px dashed rgba(128, 106, 86, 0.25);
-  }
-
-  .letter-line.is-greeting {
-    font-size: 1.12rem;
-    line-height: 1.45;
-  }
-
-  .letter-line.is-spacer {
-    height: 12px;
-    border-bottom: none;
-  }
-
-  .letter-line.is-empty {
-    display: none;
+  .letter-paragraph {
+    font-size: 0.96rem;
+    line-height: 1.78;
+    text-indent: 1.2em;
+    margin-bottom: 14px;
   }
 
   .seal-ring { width: 82px; height: 82px; }
