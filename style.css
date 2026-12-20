@@ -1355,8 +1355,9 @@ body[data-active-page="wishes"] .wavy-glyph {
   .roam-icon,
   .letter-fly-icon {
     display: block;
-    opacity: 0.68;
+    opacity: 0.72;
     pointer-events: none;
+    animation-play-state: running;
   }
 
   .sticker-item {
@@ -1370,12 +1371,12 @@ body[data-active-page="wishes"] .wavy-glyph {
     height: 64px !important;
   }
 
-  .sticker-item.s-left-1 { top: 8%; left: -12px; }
-  .sticker-item.s-left-2 { top: 44%; left: -14px; }
-  .sticker-item.s-left-3 { bottom: 10%; left: -12px; }
-  .sticker-item.s-right-1 { top: 10%; right: -12px; }
-  .sticker-item.s-right-2 { top: 46%; right: -14px; }
-  .sticker-item.s-right-3 { bottom: 10%; right: -12px; }
+  .sticker-item.s-left-1 { top: 8%; left: 4px; }
+  .sticker-item.s-left-2 { top: 44%; left: 2px; }
+  .sticker-item.s-left-3 { bottom: 10%; left: 4px; }
+  .sticker-item.s-right-1 { top: 10%; right: 4px; }
+  .sticker-item.s-right-2 { top: 46%; right: 2px; }
+  .sticker-item.s-right-3 { bottom: 10%; right: 4px; }
 }
 
 @media (max-width: 640px) {
@@ -1384,7 +1385,7 @@ body[data-active-page="wishes"] .wavy-glyph {
   .invite-guest-name.is-very-long-name { font-size: clamp(1.4rem, 6vw, 1.9rem); }
 
   .real-paper-sheet.crumpled-white-paper {
-    padding: 36px 16px 30px 34px;
+    padding: 34px 14px 28px 30px;
     background-image:
       radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.9), transparent 42%),
       radial-gradient(circle at 84% 78%, rgba(212, 198, 178, 0.34), transparent 48%),
@@ -1397,34 +1398,33 @@ body[data-active-page="wishes"] .wavy-glyph {
   }
 
   .paper-margin-line {
-    left: 24px;
+    left: 20px;
   }
 
   .letter-lined-body {
     display: block;
-    line-height: 1.72;
-    word-break: break-word;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
 
   .letter-line {
     display: block;
     height: auto;
-    min-height: 1.72em;
-    padding: 5px 4px 5px 2px;
-    font-size: 0.96rem;
-    line-height: 1.62;
+    min-height: 0;
+    padding: 4px 2px;
+    font-size: 0.92rem;
+    line-height: 1.65;
     white-space: normal;
+    border-bottom: 1px dashed rgba(128, 106, 86, 0.25);
   }
 
   .letter-line.is-greeting {
-    min-height: auto;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     line-height: 1.45;
   }
 
   .letter-line.is-spacer {
-    min-height: 14px;
+    height: 12px;
     border-bottom: none;
   }
 
