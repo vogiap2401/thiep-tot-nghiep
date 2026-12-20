@@ -451,7 +451,7 @@ body[data-active-page="wishes"] .wavy-glyph {
 
 .stage-inner {
   position: relative;
-  z-index: 3;
+  z-index: 30;
   width: 100%;
   max-width: 780px;
   display: flex;
@@ -535,12 +535,16 @@ body[data-active-page="wishes"] .wavy-glyph {
 
 .real-envelope {
   position: relative;
+  z-index: 40;
   width: 100%;
   max-width: 490px;
   aspect-ratio: 16 / 10.2;
   min-height: 275px;
   border-radius: 22px;
   cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   perspective: 1400px;
   user-select: none;
   background:
@@ -633,6 +637,7 @@ body[data-active-page="wishes"] .wavy-glyph {
   transform-origin: top center;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
   z-index: 3;
+  pointer-events: none;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
 }
 
@@ -689,11 +694,13 @@ body[data-active-page="wishes"] .wavy-glyph {
   border-radius: 50%;
   border: 1.5px dashed rgba(254, 240, 138, 0.85);
   filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.55));
+  pointer-events: none;
   animation: auroraSpin 10s linear infinite;
 }
 
 .seal-ring {
   position: relative;
+  z-index: 40;
   width: 94px;
   height: 94px;
   border-radius: 50%;
@@ -705,6 +712,8 @@ body[data-active-page="wishes"] .wavy-glyph {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
   animation: sealGlow 2s ease-in-out infinite;
 }
 
@@ -976,27 +985,43 @@ body[data-active-page="wishes"] .wavy-glyph {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 0;
   word-break: normal;
   overflow-wrap: break-word;
+  --line-step: 40px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--line-step) - 1.5px),
+    rgba(128, 106, 86, 0.28) calc(var(--line-step) - 1.5px),
+    rgba(128, 106, 86, 0.28) var(--line-step)
+  );
+  background-size: 100% var(--line-step);
+  background-position: 0 0;
 }
 
 .letter-greeting {
   font-family: 'Nunito', sans-serif;
-  font-size: 1.3rem;
+  font-size: 1.24rem;
   font-weight: 800;
-  line-height: 1.5;
+  line-height: var(--line-step);
   color: #211711;
+  margin-bottom: var(--line-step);
 }
 
 .letter-paragraph {
   font-family: 'Nunito', sans-serif;
-  font-size: 1.08rem;
+  font-size: 1.04rem;
   font-weight: 700;
-  line-height: 1.78;
+  line-height: var(--line-step);
   color: #2f241d;
   white-space: normal;
   text-wrap: pretty;
+  margin-bottom: var(--line-step);
+}
+
+.letter-paragraph:last-child {
+  margin-bottom: 0;
 }
 
 .paper-guest-name {
@@ -1394,17 +1419,29 @@ body[data-active-page="wishes"] .wavy-glyph {
   }
 
   .letter-lined-body {
-    gap: 14px;
+    gap: 0;
+    --line-step: 34px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--line-step) - 1px),
+      rgba(128, 106, 86, 0.25) calc(var(--line-step) - 1px),
+      rgba(128, 106, 86, 0.25) var(--line-step)
+    );
+    background-size: 100% var(--line-step);
+    background-position: 0 0;
   }
 
   .letter-greeting {
-    font-size: 1.12rem;
-    line-height: 1.45;
+    font-size: 1.08rem;
+    line-height: var(--line-step);
+    margin-bottom: var(--line-step);
   }
 
   .letter-paragraph {
-    font-size: 0.95rem;
-    line-height: 1.72;
+    font-size: 0.94rem;
+    line-height: var(--line-step);
+    margin-bottom: var(--line-step);
   }
 
   .seal-ring { width: 82px; height: 82px; }
