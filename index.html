@@ -9,8 +9,11 @@
 </head>
 <body>
 
-  <!-- TRÌNH PHÁT NHẠC MP3 NỀN KHI MỞ THIỆP -->
-  <audio id="bg-music-audio" loop preload="auto"></audio>
+  <!-- TRÌNH PHÁT NHẠC NỀN KHI MỞ THIỆP -->
+  <audio id="bg-music-audio" loop preload="auto" playsinline>
+    <source src="nhac-tot-nghiep.mp4" type="audio/mp4">
+    <source src="nhac-tot-nghiep.mp3" type="audio/mpeg">
+  </audio>
 
   <!-- LỚP MỜ ẢO UỐN LƯỢN BAY LÊN DÙNG CHUNG CHO CẢ 3 TRANG -->
   <div id="wavy-mist-layer" class="wavy-mist-layer" aria-hidden="true"></div>
@@ -475,18 +478,27 @@
     </div>
   </section>
 
-  <!-- NÚT BẬT / TẮT NHẠC MP3 -->
+  <!-- NÚT BẬT / TẮT NHẠC NỀN -->
   <button id="music-toggle-btn" type="button" class="music-toggle-btn hidden" aria-label="Bật hoặc tắt nhạc nền">
     🎵 Nhạc: Đang phát
   </button>
 
   <script type="module">
-    const MP3_MUSIC_FILE = "nhac-tot-nghiep.mp3";
+    const MUSIC_FILES = ["nhac-tot-nghiep.mp4", "nhac-tot-nghiep.mp3"];
 
     const audioEl = document.getElementById('bg-music-audio');
     const musicToggleBtn = document.getElementById('music-toggle-btn');
-    audioEl.src = MP3_MUSIC_FILE;
+    let currentMusicIndex = 0;
+
     audioEl.volume = 0.5;
+    audioEl.loop = true;
+
+    function setMusicSource(index) {
+      if (index >= MUSIC_FILES.length) return;
+      currentMusicIndex = index;
+      audioEl.src = MUSIC_FILES[index];
+      audioEl.load();
+    }
 
     function updateMusicButtonUI() {
       const playing = !audioEl.paused;
@@ -495,17 +507,28 @@
     }
 
     async function playMp3Music() {
-      if (!MP3_MUSIC_FILE) return;
+      if (!audioEl.src) setMusicSource(currentMusicIndex);
       try {
         await audioEl.play();
       } catch (err) {
-        console.warn("Chưa tìm thấy file MP3 hoặc trình duyệt chờ tương tác:", err);
+        console.warn("Không phát được nhạc hoặc trình duyệt chờ tương tác:", err);
       }
       updateMusicButtonUI();
     }
 
+    audioEl.addEventListener('error', () => {
+      console.warn("Lỗi tải file nhạc:", audioEl.src, audioEl.error);
+      if (currentMusicIndex + 1 < MUSIC_FILES.length) {
+        setMusicSource(currentMusicIndex + 1);
+      } else {
+        updateMusicButtonUI();
+      }
+    });
+
     audioEl.addEventListener('play', updateMusicButtonUI);
     audioEl.addEventListener('pause', updateMusicButtonUI);
+
+    setMusicSource(0);
 
     musicToggleBtn.addEventListener('click', async () => {
       if (audioEl.paused) {
@@ -647,7 +670,7 @@
       if (isOpeningEnvelope) return;
       isOpeningEnvelope = true;
 
-      await playMp3Music();
+      playMp3Music();
 
       realEnvelope.classList.add('is-opening');
       inviteHeader.classList.add('is-fading');
