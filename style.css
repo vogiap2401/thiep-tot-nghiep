@@ -90,12 +90,12 @@ body[data-active-page="wishes"] .wavy-glyph {
 }
 
 /* =================================================
-   LỜI CHÚC CHẠY 1 CHIỀU XEN KẼ FULL MÀN HÌNH (TRANG 3)
+   LỜI CHÚC CHẠY 1 CHIỀU XEN KẼ FULL MÀN HÌNH (TRANG 3 - CHỈ HIỆN TÊN, BẤM ĐỂ MỞ HỘP THƯ)
    ================================================= */
 .wish-ambient-stage {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  z-index: 20;
   pointer-events: none;
   overflow: hidden;
 }
@@ -105,24 +105,39 @@ body[data-active-page="wishes"] .wavy-glyph {
   left: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  max-width: min(76vw, 620px);
-  padding: 5px 12px;
+  gap: 7px;
+  max-width: min(72vw, 280px);
+  padding: 7px 15px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(13, 148, 136, 0.34);
-  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.12);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid rgba(13, 148, 136, 0.45);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.16);
   font-family: 'Nunito', sans-serif;
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: #134e4a;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f766e;
   letter-spacing: 0.2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
   will-change: transform;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.fullscreen-wish-flyer:hover,
+.fullscreen-wish-flyer:focus-visible {
+  animation-play-state: paused;
+  border-color: #0d9488;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(13, 148, 136, 0.28);
+  outline: none;
 }
 
 .fullscreen-wish-flyer.fly-ltr { animation-name: fullScreenLtr; }
@@ -157,8 +172,12 @@ body[data-active-page="wishes"] .wavy-glyph {
   50% { transform: translateY(-4px) scale(1.25); }
 }
 
-.fly-sender { color: #0f766e; font-weight: 800; flex-shrink: 0; }
-.fly-msg { color: #1e293b; }
+.fly-sender {
+  color: #0f766e;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* =================================================
    HOẠT ẢNH NHÂN VẬT BỰ & BỰA + BÓNG THOẠI TRUYỆN TRANH
@@ -318,6 +337,80 @@ body[data-active-page="wishes"] .wavy-glyph {
 }
 
 .cute-close-icon-btn:hover { transform: scale(1.06); }
+
+/* =================================================
+   HỘP THƯ ĐỌC TRỌN VẸN LỜI CHÚC KHI BẤM TÊN BAY
+   ================================================= */
+.wish-letter-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1006;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  background: rgba(19, 78, 74, 0.36);
+  backdrop-filter: blur(6px);
+}
+
+.wish-letter-card {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px 20px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #fffdf7 0%, #f0fdfa 100%);
+  border: 2.5px solid #5eead4;
+  box-shadow: 0 24px 60px rgba(15, 118, 110, 0.24);
+  color: #1e293b;
+  font-family: 'Nunito', sans-serif;
+  animation: centerCutePop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wish-letter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.wish-letter-sender {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f766e;
+  word-break: break-word;
+}
+
+.wish-letter-time {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.wish-letter-body {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.6;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px dashed #99f6e4;
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  max-height: 46vh;
+}
+
+.wish-letter-footer {
+  display: flex;
+  justify-content: center;
+}
 
 /* =================================================
    TRANG 1: PHONG BÌ TRANG TRỌNG & ICON BAY UỐN LƯỢN
@@ -1446,5 +1539,20 @@ body[data-active-page="wishes"] .wavy-glyph {
 
   .seal-ring { width: 82px; height: 82px; }
   .graduation-photo-slot { max-width: 100%; }
-  .fullscreen-wish-flyer { font-size: 0.82rem; max-width: 84vw; }
+
+  .fullscreen-wish-flyer {
+    font-size: 0.84rem;
+    padding: 6px 12px;
+    max-width: 68vw;
+  }
+
+  .wish-letter-card {
+    padding: 20px 16px 18px;
+    border-radius: 24px;
+  }
+
+  .wish-letter-body {
+    font-size: 0.96rem;
+    padding: 14px;
+  }
 }
